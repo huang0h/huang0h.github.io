@@ -4,7 +4,11 @@ declare global {
   namespace App {
     // interface Error {}
     // interface Locals {}
-    // interface PageData {}
+    interface LayoutData {
+      title: string;
+      parentPage: ParentPage;
+      breadcrumbs: string[];
+    }
     // interface PageState {}
     // interface Platform {}
   }

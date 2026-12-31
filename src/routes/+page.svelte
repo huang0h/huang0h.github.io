@@ -1,2 +1,5 @@
-<h1>Welcome to SvelteKit</h1>
-<p>Visit <a href="https://svelte.dev/docs/kit">svelte.dev/docs/kit</a> to read the documentation</p>
+<div>
+  <p>I'm Avery, and I make things.</p>
+  <br />
+  <p>Here are some other things I make/do:</p>
+</div>

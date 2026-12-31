@@ -4,6 +4,49 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="text-scale" content="scale" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (() => {
+        const defaults = {
+          background: '#0A0A0A',
+          accent: '#00EEFF',
+          primaryText: '#FEFEFE',
+          gradient1: '#BB00CC',
+          gradient2: '#FEA500',
+          gradient3: '#FF00B2',
+          gradient4: '#00EEFF'
+        };
+        const properties = {
+          background: '--color-background',
+          accent: '--color-accent',
+          primaryText: '--color-text',
+          gradient1: '--color-gradient-1',
+          gradient2: '--color-gradient-2',
+          gradient3: '--color-gradient-3',
+          gradient4: '--color-gradient-4'
+        };
+
+        let colors;
+        try {
+          colors = JSON.parse(localStorage.getItem('site-config') || 'null')?.colors;
+        } catch {
+          colors = undefined;
+        }
+
+        for (const [key, property] of Object.entries(properties)) {
+          const value = colors?.[key];
+          document.documentElement.style.setProperty(
+            property,
+            typeof value === 'string' ? value : defaults[key]
+          );
+        }
+      })();
+    </script>
     %sveltekit.head%
   </head>
   <body data-sveltekit-preload-data="hover">
