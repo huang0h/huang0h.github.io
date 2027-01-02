@@ -3,20 +3,18 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 import { mdsvex } from 'mdsvex';
 
-// const config = {
-// 	kit: {
-// 		adapter: adapter({
-// 			pages: 'build',
-// 			assets: 'build',
-// 			fallback: undefined
-// 		}),
-// 		paths: {}
-// 	}
-// };
-
 export default defineConfig({
   plugins: [
     sveltekit({
+      // TODO: this doesn't work?
+      onwarn: (warning, handler) => {
+        if (
+          warning.code === 'a11y-click-events-have-key-events' ||
+          warning.code === 'a11y-no-static-element-interactions'
+        )
+          return;
+        handler(warning);
+      },
       compilerOptions: {
         // Force runes mode for the project, except for libraries. Can be removed in svelte 6.
         runes: ({ filename }) =>

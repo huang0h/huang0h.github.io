@@ -5,12 +5,17 @@
   import GradientBar from '#lib/components/GradientBar.svelte';
 
   let { children, data }: LayoutProps = $props();
-  $inspect(data).with(console.info);
-
   let title = $state('');
+  // $inspect(data).with(console.info);
+
+  const titleTypeTimeMs = 1200;
+  const MIN_CHAR_TIME = 80;
+  const MAX_CHAR_TIME = 130;
 
   $effect(() => {
     const pageTitle = data.title;
+    const charTypeMs = Math.min(Math.max(titleTypeTimeMs / pageTitle.length, MIN_CHAR_TIME), MAX_CHAR_TIME);
+    
     let characterIndex = 0;
     title = '';
     
@@ -20,7 +25,7 @@
       if (characterIndex >= pageTitle.length) {
         clearInterval(interval);
       }
-    }, 105);
+    }, charTypeMs);
 
     return () => clearInterval(interval);
   });
@@ -35,11 +40,7 @@
     <ul>
       {#each ['home', 'work', 'music', 'photography', 'writing'] as subpage}
         <li>
-          {#if data.parentPage === subpage}
-            {subpage}
-          {:else}
-            <a href="/{subpage === 'home' ? '' : subpage}">{subpage}</a>
-          {/if}
+          <a class="nav-link" href="/{subpage === 'home' ? '' : subpage}">{subpage}</a>
         </li>
       {/each}
     </ul>
@@ -48,9 +49,7 @@
     <div class="header-content">
       <div class="breadcrumbs">
         {#each data.breadcrumbs as crumb, i}
-          <span>
             <a href="/{data.breadcrumbs.slice(0, i + 1).join('/')}">{crumb}</a>&nbsp;&gt;&nbsp;
-          </span>
         {/each}
       </div>
       {#if title !== ''}
@@ -65,7 +64,7 @@
     {@render children()}
   </section>
   <footer>
-    <GradientBar />
+    <GradientBar initialOffset={0.5} />
     made with &lt;3 by <a href="https://github.com/huang0h" target="_blank">@huang0h</a> (that's me!)
   </footer>
 </main>
@@ -96,9 +95,24 @@
     list-style-type: none;
   }
 
-  nav > ul > li {
+  .nav-link {
     text-align: center;
+    padding: 6px 16px;
   }
+
+  .nav-link:hover {
+    background-color: rgb(from var(--color-accent) r g b / 0.15);
+  }
+
+  /* nav > ul > li {
+    text-align: center;
+    padding: 5px 12px;
+  }
+
+  nav > ul > li:hover {
+    background-color: rgb(from var(--color-accent) r g b / 0.15);
+    font-weight: bold;
+  } */
 
   header {
     text-align: left;
